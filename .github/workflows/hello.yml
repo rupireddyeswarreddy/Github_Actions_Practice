@@ -1,0 +1,27 @@
+# workflow
+# workflow should have a name
+name: hello
+# on tell when workflow should run
+on: 
+  workflow_dispatch: 
+# Jobs - It tells what the workflow should do
+# Should be inside workflows
+# There can be one or more jobs
+jobs:
+  # 1st Job
+  say-hello:
+    # creates an ubuntu ephemeral container
+    runs-on: ubuntu-latest
+# Steps
+# Should be inside Jobs
+    # That Ephemeral container will execute steps
+    # So, we should give name and run inside each steps
+    # steps will contains either commands, scripts or code
+    steps:
+      - name: say hello to everyone
+        run: echo "Hello Everyone, This is my first file"
+        
+
+# Actions
+# Should be inside actions
+# This simple workflow file will not need any action...
