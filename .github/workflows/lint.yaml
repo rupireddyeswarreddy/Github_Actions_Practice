@@ -1,0 +1,24 @@
+name: Lint_Testing
+
+on: 
+  push:
+    paths: "*.py"
+
+jobs:
+  code-linting:
+    runs-on: ubuntu-latest
+    steps:
+      # This step will clone or chcekout the code from git repo
+      - name: Checkout/Clone code from git
+        uses: actions/checkout@v7
+      # This step will install python
+      - name: Install python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      # this step install linting tool
+      - name: Install ruff
+        run: pip install ruff
+      # this step will check the code
+      - name: check the code and its syntax
+        run: ruff check .
